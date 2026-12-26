@@ -345,7 +345,8 @@ INSERT INTO "clubs" ("clubId","clubName","wikiKey","wikiLang","wikidataId") VALU
  (2772,'Poseidon (Rotterdam)',NULL,NULL,NULL),
  (2773,'UDI (Rotterdam)',NULL,NULL,NULL),
  (2774,'FC La Chaux-de-Fonds',NULL,NULL,NULL),
- (2776,'Viking FK','Viking_FK','nl','Q211177');
+ (2776,'Viking FK','Viking_FK','nl','Q211177'),
+ (2777,'GVVV','GVVV','nl','Q1487578');
 DROP TABLE IF EXISTS "players";
 CREATE TABLE "players" ("playerId" INTEGER PRIMARY KEY, "playerName" TEXT NOT NULL, "wikiKey" TEXT, "wikiLang" TEXT, "wikidataId" TEXT);
 INSERT INTO "players" ("playerId","playerName","wikiKey","wikiLang","wikidataId") VALUES
@@ -10160,7 +10161,27 @@ INSERT INTO "players" ("playerId","playerName","wikiKey","wikiLang","wikidataId"
  (9844,'Yannick Gerritsen',NULL,NULL,NULL),
  (9845,'Nigel Groenewald','Nigel_Groenewald','nl','Q138114018'),
  (9846,'Jip Meilink','Jip_Meilink','nl','Q142380363'),
- (9847,'Benjamin Nagel',NULL,NULL,NULL);
+ (9847,'Benjamin Nagel',NULL,NULL,NULL),
+ (9848,'Menno Heus','Menno_Heus','nl','Q27826011'),
+ (9849,'Joeri Potjes',NULL,NULL,NULL),
+ (9850,'Koen Hillen',NULL,NULL,NULL),
+ (9851,'Mitchel Willems',NULL,NULL,NULL),
+ (9852,'Jayden Houtriet','Jayden_Houtriet','nl','Q133963357'),
+ (9853,'Fabio Helderton',NULL,NULL,NULL),
+ (9854,'Mart de Jong',NULL,NULL,NULL),
+ (9855,'Arwin van Soest',NULL,NULL,NULL),
+ (9856,'Anis Yadir','Anis_Yadir','nl','Q115172996'),
+ (9857,'Justin Spies',NULL,NULL,NULL),
+ (9858,'Quincy Veenhof',NULL,NULL,NULL),
+ (9859,'Dennis Hillen',NULL,NULL,NULL),
+ (9860,'Nick Huls',NULL,NULL,NULL),
+ (9861,'Shi-Jona Martina','Shi-Jona_Martina','nl','Q124171235'),
+ (9862,'Aaron Menelik',NULL,NULL,NULL),
+ (9863,'Youri Roseboom','Youri_Roseboom','nl','Q70329313'),
+ (9864,'Giel Slijkhuis',NULL,NULL,NULL),
+ (9865,'Mykola Yaroshevych',NULL,NULL,NULL),
+ (9866,'Bo van Essen',NULL,NULL,NULL),
+ (9867,'Thom van der Oest',NULL,NULL,NULL);
 DROP TABLE IF EXISTS "seasons";
 CREATE TABLE "seasons" ("seasonId" INTEGER PRIMARY KEY, "seasonStartYear" INTEGER NOT NULL, "competitionId" INTEGER NOT NULL REFERENCES "competitions"("competitionId") ON UPDATE CASCADE ON DELETE CASCADE);
 INSERT INTO "seasons" ("seasonId","seasonStartYear","competitionId") VALUES
@@ -10476,7 +10497,8 @@ INSERT INTO "seasons" ("seasonId","seasonStartYear","competitionId") VALUES
  (310,1911,34),
  (311,1959,3),
  (312,1959,36),
- (313,2025,7);
+ (313,2025,7),
+ (314,2026,7);
 DROP TABLE IF EXISTS "matches";
 CREATE TABLE "matches" ("matchId" INTEGER PRIMARY KEY, "dateAndTime" TEXT NOT NULL, "seasonId" INTEGER NOT NULL REFERENCES "seasons"("seasonId") ON UPDATE CASCADE ON DELETE CASCADE, "homeClubId" INTEGER NOT NULL REFERENCES "clubs"("clubId") ON UPDATE CASCADE ON DELETE CASCADE, "homeClubName" TEXT NOT NULL, "homeClubFinalScore" INTEGER, "homeClubPenalties" INTEGER, "awayClubId" INTEGER NOT NULL REFERENCES "clubs"("clubId") ON UPDATE CASCADE ON DELETE CASCADE, "awayClubName" TEXT NOT NULL, "awayClubFinalScore" INTEGER, "awayClubPenalties" INTEGER, "canceled" INTEGER NOT NULL DEFAULT 0, "kickoffKnown" INTEGER, UNIQUE ("dateAndTime", "homeClubId", "awayClubId"));
 INSERT INTO "matches" ("matchId","dateAndTime","seasonId","homeClubId","homeClubName","homeClubFinalScore","homeClubPenalties","awayClubId","awayClubName","awayClubFinalScore","awayClubPenalties","canceled","kickoffKnown") VALUES
@@ -14463,7 +14485,8 @@ INSERT INTO "matches" ("matchId","dateAndTime","seasonId","homeClubId","homeClub
  (4476,'2026-12-13T13:30:00Z',306,14,'FC Groningen',6,NULL,20,'Feyenoord',5,NULL,0,NULL),
  (4513,'2026-12-20T13:30:00Z',306,20,'Feyenoord',1,NULL,17,'FC Twente',4,NULL,0,NULL),
  (4519,'2025-12-17T20:00:00Z',313,20,'Feyenoord',2,NULL,54,'sc Heerenveen',3,NULL,0,NULL),
- (4520,'2026-02-15T11:15:00Z',303,20,'Feyenoord',1,NULL,24,'Go Ahead Eagles',0,NULL,0,NULL);
+ (4520,'2026-02-15T11:15:00Z',303,20,'Feyenoord',1,NULL,24,'Go Ahead Eagles',0,NULL,0,NULL),
+ (4521,'2026-12-16T17:45:00Z',314,2777,'GVVV',0,NULL,20,'Feyenoord',3,NULL,0,NULL);
 DROP TABLE IF EXISTS "lineups";
 CREATE TABLE "lineups" ("matchId" INTEGER NOT NULL REFERENCES "matches"("matchId") ON UPDATE CASCADE ON DELETE CASCADE, "playerId" INTEGER NOT NULL REFERENCES "players"("playerId") ON UPDATE CASCADE ON DELETE CASCADE, "clubId" INTEGER NOT NULL REFERENCES "clubs"("clubId") ON UPDATE CASCADE ON DELETE CASCADE, "starting" INTEGER NOT NULL, PRIMARY KEY ("matchId", "playerId"));
 INSERT INTO "lineups" ("matchId","playerId","clubId","starting") VALUES
@@ -92519,7 +92542,49 @@ INSERT INTO "lineups" ("matchId","playerId","clubId","starting") VALUES
  (4520,9505,20,1),
  (4520,9555,24,0),
  (4520,9556,24,0),
- (4520,9558,24,0);
+ (4520,9558,24,0),
+ (4521,1247,20,0),
+ (4521,1481,20,0),
+ (4521,1554,20,1),
+ (4521,1755,20,1),
+ (4521,2117,20,1),
+ (4521,5035,20,0),
+ (4521,5036,20,0),
+ (4521,5039,20,0),
+ (4521,5061,20,0),
+ (4521,8645,20,1),
+ (4521,8778,20,0),
+ (4521,8780,20,0),
+ (4521,8781,20,1),
+ (4521,9354,20,0),
+ (4521,9451,20,1),
+ (4521,9525,20,0),
+ (4521,9545,20,0),
+ (4521,9547,20,1),
+ (4521,9549,20,1),
+ (4521,9553,20,1),
+ (4521,9589,20,1),
+ (4521,9619,20,1),
+ (4521,9848,2777,1),
+ (4521,9849,2777,1),
+ (4521,9850,2777,1),
+ (4521,9851,2777,1),
+ (4521,9852,2777,1),
+ (4521,9853,2777,1),
+ (4521,9854,2777,1),
+ (4521,9855,2777,1),
+ (4521,9856,2777,1),
+ (4521,9857,2777,1),
+ (4521,9858,2777,1),
+ (4521,9859,2777,0),
+ (4521,9860,2777,0),
+ (4521,9861,2777,0),
+ (4521,9862,2777,0),
+ (4521,9863,2777,0),
+ (4521,9864,2777,0),
+ (4521,9865,2777,0),
+ (4521,9866,2777,0),
+ (4521,9867,2777,0);
 DROP TABLE IF EXISTS "goals";
 CREATE TABLE "goals" ("matchId" INTEGER NOT NULL REFERENCES "matches"("matchId") ON UPDATE CASCADE ON DELETE CASCADE, "playerId" INTEGER NOT NULL REFERENCES "players"("playerId") ON UPDATE CASCADE ON DELETE CASCADE, "scoreHomeTeam" INTEGER NOT NULL, "scoreAwayTeam" INTEGER NOT NULL, "minute" INTEGER, "extratime" INTEGER, PRIMARY KEY ("matchId", "playerId", "scoreHomeTeam", "scoreAwayTeam"));
 INSERT INTO "goals" ("matchId","playerId","scoreHomeTeam","scoreAwayTeam","minute","extratime") VALUES
@@ -102169,7 +102234,10 @@ INSERT INTO "goals" ("matchId","playerId","scoreHomeTeam","scoreAwayTeam","minut
  (4519,2670,2,3,90,NULL),
  (4519,9257,1,2,77,NULL),
  (4519,9260,2,2,83,NULL),
- (4520,8776,1,0,92,NULL);
+ (4520,8776,1,0,92,NULL),
+ (4521,5039,0,3,71,NULL),
+ (4521,8645,0,2,53,NULL),
+ (4521,8781,0,1,45,NULL);
 DROP TABLE IF EXISTS "cards";
 CREATE TABLE "cards" ("matchId" INTEGER NOT NULL REFERENCES "matches"("matchId") ON UPDATE CASCADE ON DELETE CASCADE, "playerId" INTEGER NOT NULL REFERENCES "players"("playerId") ON UPDATE CASCADE ON DELETE CASCADE, "cardType" TEXT NOT NULL, "minute" INTEGER, PRIMARY KEY ("matchId", "playerId", "cardType", "minute"));
 INSERT INTO "cards" ("matchId","playerId","cardType","minute") VALUES
@@ -107953,7 +108021,8 @@ INSERT INTO "cards" ("matchId","playerId","cardType","minute") VALUES
  (4520,1925,'RC',15),
  (4520,1966,'YC',72),
  (4520,2043,'YC',82),
- (4520,2135,'YC',95);
+ (4520,2135,'YC',95),
+ (4521,9856,'YC',79);
 DROP TABLE IF EXISTS "substitutions";
 CREATE TABLE "substitutions" ("matchId" INTEGER NOT NULL REFERENCES "matches"("matchId") ON UPDATE CASCADE ON DELETE CASCADE, "playerIdOut" INTEGER NOT NULL REFERENCES "players"("playerId") ON UPDATE CASCADE ON DELETE CASCADE, "playerIdIn" INTEGER REFERENCES "players"("playerId") ON UPDATE CASCADE ON DELETE CASCADE, "minute" INTEGER, PRIMARY KEY ("matchId", "playerIdOut"));
 INSERT INTO "substitutions" ("matchId","playerIdOut","playerIdIn","minute") VALUES
@@ -119037,5 +119106,15 @@ INSERT INTO "substitutions" ("matchId","playerIdOut","playerIdIn","minute") VALU
  (4520,2144,1966,59),
  (4520,2215,9351,84),
  (4520,2632,8781,63),
- (4520,5061,1554,18);
+ (4520,5061,1554,18),
+ (4521,1755,5039,69),
+ (4521,2117,1247,76),
+ (4521,8781,8778,51),
+ (4521,9553,9354,69),
+ (4521,9589,1481,76),
+ (4521,9849,9861,68),
+ (4521,9852,9859,83),
+ (4521,9855,9866,68),
+ (4521,9856,9864,83),
+ (4521,9858,9863,86);
 COMMIT;
