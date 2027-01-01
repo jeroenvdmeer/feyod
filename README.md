@@ -56,10 +56,10 @@ print(con.execute("SELECT COUNT(*) FROM matches").fetchone())
 
 | Column | Meaning |
 |---|---|
-| `dateOfBirth` | `YYYY-MM-DD`. Empty when only the year is certain: the source writes those dates as 1 January. |
+| `dateOfBirth` | `YYYY-MM-DD`. Empty when unknown, implausible, or given as 1 January (the source usually writes that when only the year is known). |
 | `birthYear` | Year of birth. |
-| `nationality` | One country per player, as Wikidata names it. Can be a former country, such as Yugoslavia. |
-| `position` | `goalkeeper`, `defender`, `midfielder` or `forward`. |
+| `nationality` | One country per player, from Wikidata. Can be a former country, such as Yugoslavia. British players have `United Kingdom`. Sometimes empty. |
+| `position` | `goalkeeper`, `defender`, `midfielder` or `forward`, grouped from the Wikidata positions. Often empty. |
 | `transfermarktId`, `fbrefId`, `worldfootballId`, `nationalFootballTeamsId`, `footballdatabaseEuId` | The player's id at that site. |
 
 The values come from Wikidata (CC0) through [Reep](https://github.com/withqwerty/reep), as of 21 June 2026. They are not checked one by one, and some players may be linked to a namesake. Corrections are welcome as an issue in the [source repository](https://github.com/jeroenvdmeer/feyod/issues).
