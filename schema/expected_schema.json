@@ -30,11 +30,6 @@
     "clubId",
     "starting"
   ],
-  "match_sources": [
-    "matchId",
-    "provider",
-    "url"
-  ],
   "matches": [
     "matchId",
     "dateAndTime",

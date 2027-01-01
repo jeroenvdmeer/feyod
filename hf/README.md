@@ -31,8 +31,6 @@ configs:
   data_files: "competitions.parquet"
 - config_name: seasons
   data_files: "seasons.parquet"
-- config_name: match_sources
-  data_files: "match_sources.parquet"
 - config_name: player_details
   data_files: "player_details.parquet"
 ---
@@ -66,7 +64,6 @@ Built from source commit `{{SOURCE_SHA}}` on `{{BUILD_DATE}}`.
 | `clubs.parquet` | Club information. |
 | `competitions.parquet` | Competition names. |
 | `seasons.parquet` | Season definitions. |
-| `match_sources.parquet` | For some historical matches: link to the digitised magazine page on Delpher that reports the result. |
 | `player_details.parquet` | Birth date, nationality, position and ids at other football sites, from Wikidata. |
 | `feyod.db` | All tables above as one SQLite database. |
 
@@ -74,9 +71,7 @@ Row counts in this version:
 
 {{ROW_COUNTS_TABLE}}
 
-## Links to other sources
-
-**`match_sources`** has one row per match and provider: `matchId`, `provider` (now always `delpher`) and `url`. The link opens the scan on [Delpher](https://www.delpher.nl), the newspaper and magazine archive of the KB, the national library of the Netherlands. Most matches have no row. The scans themselves are not part of this dataset and may be under copyright.
+## Player details
 
 **`player_details`** has at most one row per player with a `wikidataId`:
 

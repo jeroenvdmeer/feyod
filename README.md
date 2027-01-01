@@ -50,9 +50,7 @@ con = sqlite3.connect("feyod.db")
 print(con.execute("SELECT COUNT(*) FROM matches").fetchone())
 ```
 
-## Links to other sources
-
-**`match_sources`** has one row per match and provider: `matchId`, `provider` (now always `delpher`) and `url`. The link opens the scan on [Delpher](https://www.delpher.nl), the newspaper and magazine archive of the KB, the national library of the Netherlands. Most matches have no row. The scans themselves are not part of this dataset and may be under copyright.
+## Player details
 
 **`player_details`** has at most one row per player with a `wikidataId`:
 

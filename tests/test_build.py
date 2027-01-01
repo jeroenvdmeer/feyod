@@ -57,13 +57,13 @@ def test_load_dump_writes_db_file(tmp_path, mini_sql_path):
 
 def test_extra_table_fails(tmp_path, mini_text, expected):
     text = mini_text.replace(
-        "COMMIT;", 'CREATE TABLE "match_media" ("matchId" INTEGER, "url" TEXT);\nCOMMIT;'
+        "COMMIT;", 'CREATE TABLE "match_sources" ("matchId" INTEGER, "url" TEXT);\nCOMMIT;'
     )
     assert text != mini_text
     conn = load(tmp_path, text)
     with pytest.raises(BuildError) as e:
         build.check_schema(conn, expected)
-    assert "match_media" in str(e.value)
+    assert "match_sources" in str(e.value)
 
 
 def test_extra_column_fails(tmp_path, mini_text, expected):
@@ -179,13 +179,13 @@ def inject(text, extra):
 def test_like_wildcard_table_name_fails(tmp_path, mini_text, expected):
     text = inject(
         mini_text,
-        'CREATE TABLE "sqlite0match_media" (url TEXT);'
-        "INSERT INTO \"sqlite0match_media\" VALUES ('http://leak');",
+        'CREATE TABLE "sqlite0match_sources" (url TEXT);'
+        "INSERT INTO \"sqlite0match_sources\" VALUES ('http://leak');",
     )
     conn = load(tmp_path, text)
     with pytest.raises(BuildError) as e:
         build.check_schema(conn, expected)
-    assert "sqlite0match_media" in str(e.value)
+    assert "sqlite0match_sources" in str(e.value)
 
 
 def test_sqlite_stat_rows_fail(tmp_path, mini_text, expected):
@@ -200,11 +200,11 @@ def test_sqlite_stat_rows_fail(tmp_path, mini_text, expected):
 
 
 def test_view_named_like_private_table_fails(tmp_path, mini_text, expected):
-    text = inject(mini_text, "CREATE VIEW match_media AS SELECT matchId FROM matches;")
+    text = inject(mini_text, "CREATE VIEW match_sources AS SELECT matchId FROM matches;")
     conn = load(tmp_path, text)
     with pytest.raises(BuildError) as e:
         build.check_schema(conn, expected)
-    assert "match_media" in str(e.value)
+    assert "match_sources" in str(e.value)
 
 
 def test_view_adding_column_fails(tmp_path, mini_text, expected):
