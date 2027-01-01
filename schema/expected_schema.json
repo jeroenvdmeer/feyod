@@ -45,6 +45,18 @@
     "canceled",
     "kickoffKnown"
   ],
+  "player_details": [
+    "playerId",
+    "dateOfBirth",
+    "birthYear",
+    "nationality",
+    "position",
+    "transfermarktId",
+    "fbrefId",
+    "worldfootballId",
+    "nationalFootballTeamsId",
+    "footballdatabaseEuId"
+  ],
   "players": [
     "playerId",
     "playerName",

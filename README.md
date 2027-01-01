@@ -50,6 +50,38 @@ con = sqlite3.connect("feyod.db")
 print(con.execute("SELECT COUNT(*) FROM matches").fetchone())
 ```
 
+## Player details
+
+**`player_details`** has at most one row per player with a `wikidataId`:
+
+| Column | Meaning |
+|---|---|
+| `dateOfBirth` | `YYYY-MM-DD`. Empty when unknown, implausible, or given as 1 January (the source usually writes that when only the year is known). |
+| `birthYear` | Year of birth. |
+| `nationality` | One country per player, from Wikidata. Can be a former country, such as Yugoslavia. British players have `United Kingdom`. Sometimes empty. |
+| `position` | `goalkeeper`, `defender`, `midfielder` or `forward`, grouped from the Wikidata positions. Often empty. |
+| `transfermarktId`, `fbrefId`, `worldfootballId`, `nationalFootballTeamsId`, `footballdatabaseEuId` | The player's id at that site. |
+
+The values come from Wikidata (CC0) through [Reep](https://github.com/withqwerty/reep), as of 21 June 2026. They are not checked one by one, and some players may be linked to a namesake. Corrections are welcome as an issue in the [source repository](https://github.com/jeroenvdmeer/feyod/issues).
+
+Example: the oldest players to start a match for Feyenoord.
+
+```sql
+SELECT p.playerName, d.dateOfBirth, MAX(m.dateAndTime) AS lastMatch,
+       CAST((julianday(substr(MAX(m.dateAndTime), 1, 10)) - julianday(d.dateOfBirth)) / 365.25 AS INTEGER) AS age
+FROM lineups l
+JOIN matches m USING (matchId)
+JOIN players p USING (playerId)
+JOIN player_details d USING (playerId)
+WHERE l.clubId = 20 AND l.starting = 1 AND d.dateOfBirth IS NOT NULL
+GROUP BY p.playerId
+ORDER BY age DESC
+LIMIT 5;
+```
+
+## Sources
+Recent matches are collected from Feyenoord's website. Older matches come from the book published for the club's 100th anniversary, from newspapers and the magazine De Feijenoorder on Delpher, and from other websites.
+
 ## Database diagram
 ![Database diagram for feyod.sql](./diagram.svg "Database diagram")
 

@@ -31,6 +31,8 @@ configs:
   data_files: "competitions.parquet"
 - config_name: seasons
   data_files: "seasons.parquet"
+- config_name: player_details
+  data_files: "player_details.parquet"
 ---
 
 # Feyod Football Match Data
@@ -45,7 +47,7 @@ This dataset is not affiliated with Feyenoord Rotterdam N.V.
 
 ## Provenance
 
-Recent matches are harvested automatically. Historical matches come from historical sources (books, archives, and contemporary newspapers and 'De Feijenoorder' magazines) and are added after verification. The Parquet files and `feyod.db` are generated from the published `feyod.sql` and are faithful to it: column names, flags (0/1 integers) and date strings are unchanged.
+Recent matches are harvested automatically. Older matches come from the book published for Feyenoord's 100th anniversary, from newspapers and 'De Feijenoorder' magazines on Delpher, and from other websites. The Parquet files and `feyod.db` are generated from the published `feyod.sql` and are faithful to it: column names, flags (0/1 integers) and date strings are unchanged.
 
 Built from source commit `{{SOURCE_SHA}}` on `{{BUILD_DATE}}`.
 
@@ -54,7 +56,7 @@ Built from source commit `{{SOURCE_SHA}}` on `{{BUILD_DATE}}`.
 | File | Description |
 |---|---|
 | `matches.parquet` | Main match information (dates, clubs, scores). |
-| `players.parquet` | Player details. |
+| `players.parquet` | Player names and Wikipedia/Wikidata links. |
 | `goals.parquet` | Goal events linked to matches and players. |
 | `lineups.parquet` | Starting lineups and squads. |
 | `substitutions.parquet` | Substitution events. |
@@ -62,11 +64,26 @@ Built from source commit `{{SOURCE_SHA}}` on `{{BUILD_DATE}}`.
 | `clubs.parquet` | Club information. |
 | `competitions.parquet` | Competition names. |
 | `seasons.parquet` | Season definitions. |
+| `player_details.parquet` | Birth date, nationality, position and ids at other football sites, from Wikidata. |
 | `feyod.db` | All tables above as one SQLite database. |
 
 Row counts in this version:
 
 {{ROW_COUNTS_TABLE}}
+
+## Player details
+
+**`player_details`** has at most one row per player with a `wikidataId`:
+
+| Column | Meaning |
+|---|---|
+| `dateOfBirth` | `YYYY-MM-DD`. Empty when unknown, implausible, or given as 1 January (the source usually writes that when only the year is known). |
+| `birthYear` | Year of birth. |
+| `nationality` | One country per player, from Wikidata. Can be a former country, such as Yugoslavia. British players have `United Kingdom`. Sometimes empty. |
+| `position` | `goalkeeper`, `defender`, `midfielder` or `forward`, grouped from the Wikidata positions. Often empty. |
+| `transfermarktId`, `fbrefId`, `worldfootballId`, `nationalFootballTeamsId`, `footballdatabaseEuId` | The player's id at that site. |
+
+The values come from Wikidata (CC0) through [Reep](https://github.com/withqwerty/reep), as of 21 June 2026. They are not checked one by one, and some players may be linked to a namesake. Corrections are welcome as an issue in the [source repository](https://github.com/jeroenvdmeer/feyod/issues).
 
 ## Usage
 

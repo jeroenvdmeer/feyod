@@ -51,4 +51,9 @@ CREATE TABLE "substitutions" ("matchId" INTEGER NOT NULL REFERENCES "matches"("m
 INSERT INTO "substitutions" ("matchId","playerIdOut","playerIdIn","minute") VALUES
  (1,1,2,60),
  (3,2,NULL,80);
+DROP TABLE IF EXISTS "player_details";
+CREATE TABLE "player_details" ("playerId" INTEGER PRIMARY KEY REFERENCES "players"("playerId") ON UPDATE CASCADE ON DELETE CASCADE, "dateOfBirth" TEXT, "birthYear" INTEGER, "nationality" TEXT, "position" TEXT, "transfermarktId" TEXT, "fbrefId" TEXT, "worldfootballId" TEXT, "nationalFootballTeamsId" TEXT, "footballdatabaseEuId" TEXT);
+INSERT INTO "player_details" ("playerId","dateOfBirth","birthYear","nationality","position","transfermarktId","fbrefId","worldfootballId","nationalFootballTeamsId","footballdatabaseEuId") VALUES
+ (1,'1962-09-01',1962,'Netherlands','midfielder','101045',NULL,NULL,NULL,NULL),
+ (2,NULL,1968,'Norway',NULL,NULL,NULL,NULL,NULL,NULL);
 COMMIT;
