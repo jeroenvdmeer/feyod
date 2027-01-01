@@ -127,7 +127,7 @@ def test_rendered_card_frontmatter(built):
     assert "{{" not in text
     fm = frontmatter(text)
     assert fm["license"] == "cc0-1.0"
-    assert len(fm["configs"]) == 9
+    assert len(fm["configs"]) == 11
     defaults = [c["config_name"] for c in fm["configs"] if c.get("default") is True]
     assert defaults == ["matches"]
     for c in fm["configs"]:

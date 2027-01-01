@@ -30,6 +30,11 @@
     "clubId",
     "starting"
   ],
+  "match_sources": [
+    "matchId",
+    "provider",
+    "url"
+  ],
   "matches": [
     "matchId",
     "dateAndTime",
@@ -44,6 +49,18 @@
     "awayClubPenalties",
     "canceled",
     "kickoffKnown"
+  ],
+  "player_details": [
+    "playerId",
+    "dateOfBirth",
+    "birthYear",
+    "nationality",
+    "position",
+    "transfermarktId",
+    "fbrefId",
+    "worldfootballId",
+    "nationalFootballTeamsId",
+    "footballdatabaseEuId"
   ],
   "players": [
     "playerId",

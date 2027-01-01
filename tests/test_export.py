@@ -65,7 +65,7 @@ def test_zip_contents(conn, expected, tmp_path):
         assert sorted(zf.namelist()) == sorted(
             [f"{t}.csv" for t in expected] + ["LICENSE", "README.txt"]
         )
-        assert len(expected) == 9
+        assert len(expected) == 11
         readme = zf.read("README.txt").decode("utf-8")
         assert "UTF-8" in readme and "Excel" in readme
 

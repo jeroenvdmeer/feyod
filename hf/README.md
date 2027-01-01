@@ -31,6 +31,10 @@ configs:
   data_files: "competitions.parquet"
 - config_name: seasons
   data_files: "seasons.parquet"
+- config_name: match_sources
+  data_files: "match_sources.parquet"
+- config_name: player_details
+  data_files: "player_details.parquet"
 ---
 
 # Feyod Football Match Data
@@ -45,7 +49,7 @@ This dataset is not affiliated with Feyenoord Rotterdam N.V.
 
 ## Provenance
 
-Recent matches are harvested automatically. Historical matches come from historical sources (books, archives, and contemporary newspapers and 'De Feijenoorder' magazines) and are added after verification. The Parquet files and `feyod.db` are generated from the published `feyod.sql` and are faithful to it: column names, flags (0/1 integers) and date strings are unchanged.
+Recent matches are harvested automatically. Older matches come from the book published for Feyenoord's 100th anniversary, from newspapers and 'De Feijenoorder' magazines on Delpher, and from other websites. The Parquet files and `feyod.db` are generated from the published `feyod.sql` and are faithful to it: column names, flags (0/1 integers) and date strings are unchanged.
 
 Built from source commit `{{SOURCE_SHA}}` on `{{BUILD_DATE}}`.
 
@@ -62,11 +66,29 @@ Built from source commit `{{SOURCE_SHA}}` on `{{BUILD_DATE}}`.
 | `clubs.parquet` | Club information. |
 | `competitions.parquet` | Competition names. |
 | `seasons.parquet` | Season definitions. |
+| `match_sources.parquet` | For some historical matches: link to the digitised magazine page on Delpher that reports the result. |
+| `player_details.parquet` | Birth date, nationality, position and ids at other football sites, from Wikidata. |
 | `feyod.db` | All tables above as one SQLite database. |
 
 Row counts in this version:
 
 {{ROW_COUNTS_TABLE}}
+
+## Links to other sources
+
+**`match_sources`** has one row per match and provider: `matchId`, `provider` (now always `delpher`) and `url`. The link opens the scan on [Delpher](https://www.delpher.nl), the newspaper and magazine archive of the KB, the national library of the Netherlands. Most matches have no row. The scans themselves are not part of this dataset and may be under copyright.
+
+**`player_details`** has at most one row per player with a `wikidataId`:
+
+| Column | Meaning |
+|---|---|
+| `dateOfBirth` | `YYYY-MM-DD`. Empty when only the year is certain: the source writes those dates as 1 January. |
+| `birthYear` | Year of birth. |
+| `nationality` | One country per player, as Wikidata names it. Can be a former country, such as Yugoslavia. |
+| `position` | `goalkeeper`, `defender`, `midfielder` or `forward`. |
+| `transfermarktId`, `fbrefId`, `worldfootballId`, `nationalFootballTeamsId`, `footballdatabaseEuId` | The player's id at that site. |
+
+The values come from Wikidata (CC0) through [Reep](https://github.com/withqwerty/reep), as of 21 June 2026. They are not checked one by one, and some players may be linked to a namesake. Corrections are welcome as an issue in the [source repository](https://github.com/jeroenvdmeer/feyod/issues).
 
 ## Usage
 

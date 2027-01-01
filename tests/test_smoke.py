@@ -3,7 +3,7 @@ import sqlite3
 
 TABLES = [
     "cards", "clubs", "competitions", "goals", "lineups",
-    "matches", "players", "seasons", "substitutions",
+    "match_sources", "matches", "player_details", "players", "seasons", "substitutions",
 ]
 
 
